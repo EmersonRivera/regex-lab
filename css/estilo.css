@@ -1,0 +1,159 @@
+/* Regex Lab - hoja de estilos (mobile-first, CSS propio) */
+:root {
+  --fondo: #f3f5f9;
+  --tarjeta: #ffffff;
+  --texto: #1b2333;
+  --suave: #5a6478;
+  --borde: #d3d9e4;
+  --acento: #0f766e;
+  --acento-osc: #0b524c;
+  --marca: #ffe27a;
+  --ok: #166534;
+  --ok-fondo: #e3f6e9;
+  --error: #b42318;
+  --error-fondo: #fdeceb;
+  --radio: 14px;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; }
+p { margin: 0 0 1rem; }
+code { font-family: var(--mono); font-size: .92em; background: #eef1f6; padding: .1em .35em; border-radius: 6px; }
+
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+.salto { position: absolute; left: 1rem; top: -4rem; background: #000; color: #fff; padding: .5rem 1rem; border-radius: 8px; z-index: 10; }
+.salto:focus { top: 1rem; }
+
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Encabezado */
+.encabezado {
+  background: linear-gradient(135deg, var(--acento-osc), var(--acento));
+  color: #fff;
+  padding: 1.75rem 1rem 1rem;
+  text-align: center;
+}
+.encabezado h1 { font-size: 2rem; letter-spacing: .02em; }
+.encabezado p { margin-bottom: 1rem; opacity: .95; }
+.encabezado ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.encabezado a {
+  display: inline-block; padding: .45rem .9rem; border-radius: 999px;
+  background: rgba(255,255,255,.16); color: #fff; text-decoration: none; font-weight: 600;
+}
+.encabezado a:hover { background: rgba(255,255,255,.3); }
+
+main { max-width: 960px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.patron input { min-width: 0; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(20, 30, 50, .06);
+}
+
+/* Formularios */
+.campo { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: .3rem; }
+
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  padding: .65rem .8rem;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+textarea { font-family: var(--mono); font-size: .95rem; resize: vertical; }
+
+input.valido { border-color: #22a35a; background: #f6fcf8; }
+input.invalido { border-color: var(--error); background: #fff8f7; }
+
+.patron { display: flex; align-items: center; gap: .4rem; font-family: var(--mono); font-size: 1.15rem; }
+.patron input { font-family: var(--mono); }
+.banderas-vista { color: var(--acento); font-weight: 700; min-width: 1ch; }
+
+.banderas { border: 1px solid var(--borde); border-radius: 10px; margin: 0 0 1rem; padding: .5rem .9rem .75rem; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.banderas legend { font-weight: 600; padding: 0 .35rem; }
+.banderas label { font-weight: 400; margin: 0; display: flex; align-items: center; gap: .4rem; }
+
+.ejemplos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.ejemplos > span { font-weight: 600; }
+#botones-ejemplos { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+button { font: inherit; cursor: pointer; }
+.chip { padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--acento); background: #fff; color: var(--acento-osc); font-weight: 600; }
+.chip:hover { background: #e6f4f2; }
+
+.acciones { display: flex; gap: .75rem; flex-wrap: wrap; }
+.acciones button { padding: .65rem 1.4rem; border-radius: 10px; border: 0; background: var(--acento); color: #fff; font-weight: 700; }
+.acciones button:hover { background: var(--acento-osc); }
+.acciones .secundario { background: #e4e8ef; color: var(--texto); }
+.acciones .secundario:hover { background: #d3d9e4; }
+
+/* Mensajes */
+.mensaje { padding: 0; margin: 1rem 0 0; border-radius: 10px; font-weight: 600; }
+.mensaje:empty { display: none; }
+.mensaje--ok { padding: .75rem 1rem; background: var(--ok-fondo); color: var(--ok); }
+.mensaje--error { padding: .75rem 1rem; background: var(--error-fondo); color: var(--error); }
+#error-regex { margin: 0 0 1rem; padding: .75rem 1rem; background: var(--error-fondo); color: var(--error); }
+
+.ayuda, .regex-usada { display: block; color: var(--suave); font-size: .9rem; margin-top: .25rem; }
+.estado { margin: .25rem 0 0; font-size: .95rem; font-weight: 600; min-height: 1.4em; }
+.estado--ok { color: var(--ok); }
+.estado--error { color: var(--error); }
+
+/* Resultado */
+.resaltado {
+  min-height: 5rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fafbfd;
+  font-family: var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.resaltado .vacio { color: var(--suave); font-family: system-ui, sans-serif; }
+mark { background: var(--marca); color: inherit; border-radius: 4px; padding: 0 .1em; box-shadow: 0 0 0 1px #e0b800; }
+.marca-vacia { display: inline-block; width: 2px; height: 1.1em; vertical-align: middle; padding: 0; }
+.contador { margin: .6rem 0 1rem; font-weight: 600; color: var(--acento-osc); }
+
+/* Tablas */
+.tabla-envoltorio { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { background: #eef1f6; }
+
+.pie { text-align: center; color: var(--suave); padding: 1.5rem 1rem 2rem; font-size: .9rem; }
+
+/* Tablet y escritorio */
+@media (min-width: 600px) {
+  .encabezado h1 { font-size: 2.6rem; }
+  .tarjeta { padding: 1.75rem; }
+  #campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  main { padding: 1.5rem 1rem 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
