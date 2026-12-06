@@ -1,109 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regex Lab | Probador de expresiones regulares</title>
-  <meta name="description" content="Prueba expresiones regulares de JavaScript en vivo y valida datos de ejemplo con ellas.">
+  <title>Regex Lab</title>
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/regex.js" defer></script>
 </head>
 <body>
-  <a class="salto" href="#probador">Saltar al contenido</a>
 
-  <header class="encabezado">
+  <header>
     <h1>Regex Lab</h1>
-    <p>Prueba expresiones regulares de JavaScript y mira cómo validan datos reales.</p>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#probador">Probador</a></li>
-        <li><a href="#formulario">Formulario de ejemplo</a></li>
-        <li><a href="#guia">Guía rápida</a></li>
-      </ul>
-    </nav>
+    <p>Página para probar expresiones regulares en JavaScript.</p>
   </header>
 
   <main>
-    <!-- 1. PROBADOR EN VIVO -->
-    <section id="probador" class="tarjeta" aria-labelledby="t-probador">
-      <h2 id="t-probador">1. Probador en vivo</h2>
-      <p>Escribe un patrón y un texto. Las coincidencias se resaltan mientras escribes.</p>
 
-      <div class="ejemplos" role="group" aria-label="Cargar un ejemplo">
-        <span>Ejemplos:</span>
-        <div id="botones-ejemplos"></div>
-      </div>
+    <section>
+      <h2>Probador</h2>
+      <p>Escribe una expresión regular y un texto. Las coincidencias se marcan solas.</p>
 
-      <div class="campo">
-        <label for="patron">Expresión regular</label>
-        <div class="patron">
-          <span aria-hidden="true">/</span>
-          <input id="patron" type="text" autocomplete="off" spellcheck="false" placeholder="\d{4}-\d{2}">
-          <span aria-hidden="true">/</span>
-          <span id="banderas-vista" class="banderas-vista" aria-hidden="true">g</span>
-        </div>
-      </div>
+      <label for="patron">Expresión regular</label>
+      <input type="text" id="patron" value="\d{4}">
 
-      <fieldset class="banderas">
-        <legend>Banderas</legend>
-        <label><input type="checkbox" name="bandera" value="g" checked> <code>g</code> global</label>
-        <label><input type="checkbox" name="bandera" value="i"> <code>i</code> sin distinguir mayúsculas</label>
-        <label><input type="checkbox" name="bandera" value="m"> <code>m</code> multilínea</label>
-        <label><input type="checkbox" name="bandera" value="s"> <code>s</code> el punto incluye saltos</label>
-      </fieldset>
+      <p>
+        Banderas:
+        <label><input type="checkbox" name="bandera" value="g" checked> g</label>
+        <label><input type="checkbox" name="bandera" value="i"> i</label>
+        <label><input type="checkbox" name="bandera" value="m"> m</label>
+        <label><input type="checkbox" name="bandera" value="s"> s</label>
+        <label><input type="checkbox" name="bandera" value="u"> u</label>
+      </p>
 
-      <p id="error-regex" class="mensaje mensaje--error" role="alert" hidden></p>
+      <label for="texto">Texto de prueba</label>
+      <textarea id="texto" rows="4">Nací en 1998 y entré a la UDB en 2023.</textarea>
 
-      <div class="campo">
-        <label for="texto">Texto de prueba</label>
-        <textarea id="texto" rows="5" spellcheck="false" placeholder="Escribe o pega aquí el texto donde buscar"></textarea>
-      </div>
-
-      <h3>Resultado</h3>
-      <div id="resaltado" class="resaltado" aria-live="polite"></div>
-      <p id="contador" class="contador" role="status"></p>
-
-      <div class="tabla-envoltorio">
-        <table id="tabla-coincidencias">
-          <caption class="solo-lectores">Lista de coincidencias</caption>
-          <thead>
-            <tr><th scope="col">#</th><th scope="col">Coincidencia</th><th scope="col">Posición</th><th scope="col">Grupos</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <p id="error" class="rojo"></p>
+      <p id="contador"></p>
+      <div id="resultado"></div>
     </section>
 
-    <!-- 2. FORMULARIO DE EJEMPLO -->
-    <section id="formulario" class="tarjeta" aria-labelledby="t-form">
-      <h2 id="t-form">2. Formulario de ejemplo</h2>
-      <p>Cada campo se valida con su propia expresión regular escrita en JavaScript. El formulario no usa las validaciones nativas del navegador.</p>
+    <section>
+      <h2>Formulario de ejemplo</h2>
+      <p>Cada campo se valida con una expresión regular en JavaScript.</p>
 
-      <form id="form-registro" novalidate>
-        <div id="campos"></div>
-        <div class="acciones">
-          <button type="submit">Validar todo</button>
-          <button type="reset" class="secundario">Limpiar</button>
-        </div>
-        <p id="resumen" class="mensaje" role="status"></p>
+      <form id="formulario" novalidate>
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" placeholder="Ana López">
+        <span class="msg" id="msg-nombre"></span>
+
+        <label for="correo">Correo</label>
+        <input type="text" id="correo" placeholder="ana@udb.edu.sv">
+        <span class="msg" id="msg-correo"></span>
+
+        <label for="telefono">Teléfono</label>
+        <input type="text" id="telefono" placeholder="7123-4567">
+        <span class="msg" id="msg-telefono"></span>
+
+        <label for="dui">DUI</label>
+        <input type="text" id="dui" placeholder="01234567-8">
+        <span class="msg" id="msg-dui"></span>
+
+        <label for="fecha">Fecha de nacimiento</label>
+        <input type="text" id="fecha" placeholder="25/03/2002">
+        <span class="msg" id="msg-fecha"></span>
+
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" placeholder="Mínimo 8 caracteres">
+        <span class="msg" id="msg-clave"></span>
+
+        <button type="submit">Validar</button>
+        <button type="reset">Limpiar</button>
+        <p id="resumen"></p>
       </form>
     </section>
 
-    <!-- 3. GUIA RAPIDA -->
-    <section id="guia" class="tarjeta" aria-labelledby="t-guia">
-      <h2 id="t-guia">3. Guía rápida de sintaxis</h2>
-      <div class="tabla-envoltorio">
-        <table>
-          <caption class="solo-lectores">Símbolos más usados en expresiones regulares</caption>
-          <thead><tr><th scope="col">Símbolo</th><th scope="col">Significado</th><th scope="col">Ejemplo</th></tr></thead>
-          <tbody id="guia-cuerpo"></tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
-  <footer class="pie">
-    <p>Investigación aplicada 2 · Lenguajes Interpretados en el Cliente · Universidad Don Bosco</p>
+  <footer>
+    <p>Investigación aplicada 2 · Lenguajes Interpretados en el Cliente · UDB</p>
   </footer>
+
 </body>
 </html>

@@ -1,9 +1,10 @@
 # Regex Lab
 
-Sitio de la Investigación aplicada 2 (Lenguajes Interpretados en el Cliente, UDB).
+Página web para probar expresiones regulares en JavaScript.
 
-- **Probador en vivo**: escribe una expresión regular de JavaScript, elige banderas y mira las coincidencias resaltadas.
-- **Formulario de ejemplo**: seis campos validados con expresiones regulares en JavaScript, sin validaciones nativas del navegador.
-- **Guía rápida** de sintaxis.
+- **Probador:** escribes una expresión y un texto, y se marcan las coincidencias.
+- **Formulario de ejemplo:** 6 campos validados solo con expresiones regulares en JavaScript (sin `required`, `pattern` ni `type="email"`).
 
-Estructura: `index.html`, `css/estilo.css`, `js/regex.js`. No necesita instalación: se abre `index.html` o se publica con GitHub Pages.
+Investigación aplicada 2 · Lenguajes Interpretados en el Cliente · Universidad Don Bosco.
+
+Sitio: https://emersonrivera.github.io/regex-lab/
